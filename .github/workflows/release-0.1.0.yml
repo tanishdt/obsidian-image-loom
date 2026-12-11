@@ -1,0 +1,40 @@
+name: Publish Image Loom 0.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-0.1.0.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: image-loom-release-0.1.0
+
+jobs:
+  release:
+    if: github.repository == 'tanishdt/obsidian-image-loom' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build and test
+        run: |
+          node -e 'const m = require("./manifest.json"); if (m.id !== "image-loom" || m.version !== "0.1.0") process.exit(1)'
+          npm ci
+          npm test
+          npm run build
+          test -s main.js
+      - name: Publish the first release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view 0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version 0.1.0 already has a release; no changes made."
+            exit 0
+          fi
+          gh release create 0.1.0 main.js manifest.json styles.css \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Image Loom 0.1.0" --latest \
+            --notes "First public release. Edit and annotate standalone image blocks in Live Preview, reorder them by dragging, and resize them from Live Preview or Reading view. Install with BRAT or download all three assets for manual installation."
