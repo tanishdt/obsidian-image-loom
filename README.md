@@ -1,2 +1,45 @@
-# obsidian-image-loom
-Crop, annotate, resize, and reorder images in Obsidian.
+# Image Loom
+
+**Crop, mark up, and rearrange images without leaving your Obsidian note.**
+
+Image Loom adds a small toolbar to images on their own line in Live Preview. Hover on desktop, or tap the ellipsis on touch, to crop, draw, add text boxes, copy, cut or move the block. The bottom-right handle stays available in both Live Preview and Reading view.
+
+| What you want to do | How |
+| --- | --- |
+| Crop | Choose **Crop**, drag a rectangle, and fine-tune it using the corner handles. |
+| Draw | Choose **Draw** and use a mouse, finger or stylus. Pick a color and stroke size in the editor. |
+| Add a text box | Choose **Add text box**, tap on the image, and type. Select a text box again to edit, drag, or remove it before saving. |
+| Resize in the note | Drag the bottom-right handle. On touch, hold it briefly before dragging. With the handle focused, use arrow keys; hold Shift for larger steps. This changes the embed width, not the image file. |
+| Move an image block | Drag the grip in Live Preview. The drop line shows the new position. The grip also accepts Up/Down keys. |
+| Copy or cut | Copy places the PNG on the clipboard where the platform supports it; otherwise it copies the Markdown embed. Cut removes the embed only after a successful copy, and never deletes the attachment. |
+
+Crop, strokes and text are combined into a new PNG when you click **Save edited copy**. Only that one embed is updated; the original file and its other uses stay unchanged. Undo and redo are available in the image editor before saving. After saving, Obsidian undo in Live Preview can restore the previous embed; it does not remove the new attachment.
+
+## Installation
+
+### Recommended: BRAT
+
+1. In Obsidian, open **Settings → Community plugins**, install [BRAT](https://github.com/TfTHacker/obsidian42-brat), and enable it.
+2. Run **BRAT: Add a beta plugin for testing** from the command palette.
+3. Enter `https://github.com/tanishdt/obsidian-image-loom`, choose the latest release, and add the plugin.
+4. Make sure **Image Loom** is enabled under **Community plugins**.
+
+### Manual
+
+Download **main.js**, **manifest.json**, and **styles.css** from the [latest GitHub release](https://github.com/tanishdt/obsidian-image-loom/releases/latest). Put them directly inside your vault's `.obsidian/plugins/image-loom/` folder (or the corresponding custom configuration folder), reload Obsidian, and enable **Image Loom**. The auto-generated source archive is not the install package.
+
+## Supported notes and images
+
+- Obsidian 1.7+; the editing toolbar uses **Live Preview**, not Source mode.
+- Works on vault image embeds on their own line, such as `![[diagram.png]]` or `![Diagram](./diagram.png)`. Place the embed between blank lines if Markdown would otherwise combine it with a paragraph. Inline images mixed with prose, list/callout embeds, remote image URLs and ambiguous Reading view embeds keep their native rendering.
+- Resize controls write a normal Obsidian image-width suffix. If you had specified both width and height, resizing replaces them with a width and restores the image's natural aspect ratio.
+- Edited copies are static PNGs: animations are flattened to a frame, SVGs are rasterized, and extremely large copies are scaled to fit the editor's export limits. Text and brush marks are not editable as layers after saving.
+- Image Loom does not upload image contents. It uses local vault attachments, the system clipboard when requested, and Obsidian's configured attachment location for edited copies. Clipboard support depends on your device.
+
+## Development
+
+Requires Node.js 20+. Run `npm ci`, `npm test`, and `npm run build`. The build produces `main.js`; distribute it with the root `manifest.json` and `styles.css`. See [TESTING.md](TESTING.md) for the in-app smoke checklist.
+
+Issues and pull requests are welcome. Please include your Obsidian version, platform, view mode, and a minimal Markdown example without private attachments.
+
+[MIT License](LICENSE)

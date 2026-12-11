@@ -1,0 +1,10 @@
+{
+  "id": "image-loom",
+  "name": "Image Loom",
+  "version": "0.1.0",
+  "minAppVersion": "1.7.0",
+  "description": "Crop, annotate, resize and reorder image blocks without leaving your notes.",
+  "author": "Tanish Vijay",
+  "authorUrl": "https://github.com/tanishdt",
+  "isDesktopOnly": false
+}
