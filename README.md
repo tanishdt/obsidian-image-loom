@@ -45,3 +45,5 @@ Requires Node.js 20+. Run `npm ci`, `npm test`, and `npm run build`. The build p
 Issues and pull requests are welcome. Please include your Obsidian version, platform, view mode, and a minimal Markdown example without private attachments.
 
 [MIT License](LICENSE)
+
+Maintained by [Tanish Vijay](https://www.tanish.digital/).
