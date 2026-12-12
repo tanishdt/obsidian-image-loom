@@ -15,6 +15,8 @@ Image Loom adds a small toolbar to images on their own line in Live Preview. Hov
 
 Crop, strokes and text are combined into a new PNG when you click **Save edited copy**. Only that one embed is updated; the original file and its other uses stay unchanged. Undo and redo are available in the image editor before saving. After saving, Obsidian undo in Live Preview can restore the previous embed; it does not remove the new attachment.
 
+For a complete example, see [how to crop and annotate a screenshot in an Obsidian note](https://tools.tanish.digital/blog/obsidian/image-loom/crop-annotate-resize-images/), including how to keep the original file and resize the embed separately.
+
 ## Installation
 
 ### Recommended: BRAT
