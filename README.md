@@ -2,7 +2,7 @@
 
 **Crop, mark up, and rearrange images without leaving your Obsidian note.**
 
-Image Loom adds a small toolbar to images on their own line in Live Preview. Hover on desktop, or tap the ellipsis on touch, to crop, draw, add text boxes, copy, cut or move the block. The bottom-right handle stays available in both Live Preview and Reading view.
+Image Loom adds a toolbar to local note images on their own line. In **Live Preview** or **Reading View**, hover over the image or tap the **⋯** in its top-left corner to crop, draw, add text, or copy. The resize handle stays in the bottom-right. Cut and move are only available in Live Preview.
 
 | What you want to do | How |
 | --- | --- |
@@ -32,7 +32,7 @@ Download **main.js**, **manifest.json**, and **styles.css** from the [latest Git
 
 ## Supported notes and images
 
-- Obsidian 1.7+; the editing toolbar uses **Live Preview**, not Source mode.
+- Obsidian 1.7+; image tools work in **Live Preview** and **Reading View**. Source mode shows Markdown instead of the image.
 - Works on vault image embeds on their own line, such as `![[diagram.png]]` or `![Diagram](./diagram.png)`. Place the embed between blank lines if Markdown would otherwise combine it with a paragraph. Inline images mixed with prose, list/callout embeds, remote image URLs and ambiguous Reading view embeds keep their native rendering.
 - Resize controls write a normal Obsidian image-width suffix. If you had specified both width and height, resizing replaces them with a width and restores the image's natural aspect ratio.
 - Edited copies are static PNGs: animations are flattened to a frame, SVGs are rasterized, and extremely large copies are scaled to fit the editor's export limits. Text and brush marks are not editable as layers after saving.

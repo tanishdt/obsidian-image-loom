@@ -138,17 +138,23 @@ export default class ImageLoom extends Plugin{
     const {row}=ref;
     if(row.embed.width)im.style.setProperty("--il-width",row.embed.width+"px");
     if(ref.live&&row.embed.width&&row.embed.height)im.style.setProperty("--il-height",row.embed.height+"px");
-    if(ref.live){
-      const tray=add(frame,"span","il-tray");tray.setAttribute("role","group");tray.setAttribute("aria-label","Image editing tools");
-      const menu=button(frame,"Show image tools","ellipsis",()=>{const show=frame.classList.toggle("il-open");menu.setAttribute("aria-expanded",String(show))},"il-menu");
-      menu.setAttribute("aria-expanded","false");menu.addEventListener("keydown",e=>{if(e.key==="Escape"){frame.classList.remove("il-open");menu.setAttribute("aria-expanded","false")}});
-      for(const [action,icon,tool] of [["Crop image","crop","crop"],["Draw on image","pencil","ink"],["Add text box","type","text"]] as const){
-        button(tray,action,icon,()=>{this.modal?.close();const expected=ref.snapshot();
-          this.modal=new ImageEditor(this.app,ref.source,tool,image=>this.persist(ref,expected,image));this.modal.open();
-        });
+    const menu=button(frame,"Show image tools","ellipsis",()=>setOpen(!frame.classList.contains("il-open")),"il-menu");
+    const setOpen=(show:boolean)=>{frame.classList.toggle("il-open",show);menu.setAttribute("aria-expanded",String(show))};
+    menu.setAttribute("aria-expanded","false");
+    const tray=add(frame,"span","il-tray");tray.setAttribute("role","group");tray.setAttribute("aria-label","Image editing tools");
+    frame.addEventListener("keydown",e=>{
+      if(e.key==="Escape"&&(frame.classList.contains("il-open")||tray.contains(frame.ownerDocument.activeElement))){
+        e.preventDefault();e.stopPropagation();setOpen(false);menu.focus();
       }
-      add(tray,"span","il-divider");
-      button(tray,"Copy image","copy",()=>safe(()=>this.clip(frame,ref,false)));
+    });
+    for(const [action,icon,tool] of [["Crop image","crop","crop"],["Draw on image","pencil","ink"],["Add text box","type","text"]] as const){
+      button(tray,action,icon,()=>{this.modal?.close();const expected=ref.snapshot();
+        this.modal=new ImageEditor(this.app,ref.source,tool,image=>this.persist(ref,expected,image));this.modal.open();setOpen(false);
+      });
+    }
+    add(tray,"span","il-divider");
+    button(tray,"Copy image","copy",()=>safe(()=>this.clip(frame,ref,false)));
+    if(ref.live){
       button(tray,"Cut image block","scissors",()=>safe(()=>this.clip(frame,ref,true)));
       const drag=button(tray,"Move image block (drag or use arrow keys)","grip-vertical",()=>{},"il-grip");
       this.drag(drag,ref);

@@ -12,7 +12,8 @@ with sync_playwright() as pw:
     expect(widget).to_have_count(1)
     img=widget.locator("img")
     expect(img).to_have_css("width","240px")
-    widget.get_by_role("button",name="Show image tools").click()
+    page.add_style_tag(content="#live .il-widget, #reading p { overflow: hidden; }")
+    img.hover()
     widget.get_by_role("button",name="Crop image").click()
     modal=page.locator(".il-modal")
     expect(modal.get_by_role("button",name="Save edited copy")).to_be_enabled()
@@ -71,5 +72,30 @@ with sync_playwright() as pw:
     widget.get_by_role("button",name="Cut image block").click()
     expect(widget).to_have_count(0)
     assert "original-loom-" not in page.evaluate("noteText()") and len(page.evaluate("files()"))==2
+    # Refresh after resizing, just as Obsidian does when Markdown changes.
+    page.evaluate("renderReading()")
+    expect(reading).to_have_count(1)
+    assert reading.get_by_role("button",name="Move image block",exact=False).count()==0
+    reading.locator("img").hover()
+    expect(reading.get_by_role("button",name="Draw on image")).to_be_visible()
+    expect(reading.get_by_role("button",name="Add text box")).to_be_visible()
+    reading.get_by_role("button",name="Crop image").click()
+    expect(modal.get_by_role("button",name="Save edited copy")).to_be_enabled()
+    cn=modal.locator("canvas").bounding_box()
+    drag(30,30,200,120)
+    modal.get_by_role("button",name="Save edited copy").click()
+    expect(modal).to_have_count(0)
+    assert "original-loom-" in page.evaluate("readText()") and "|228" in page.evaluate("readText()")
+    assert "original.png" in page.evaluate("files()")
     assert not errors,errors
-    print("Chromium harness: crop, ink, text undo/redo, original preserved, Live Preview and Reading resize, reorder, and copy/cut passed.")
+
+    mobile=b.new_page(viewport={"width":390,"height":850},has_touch=True,is_mobile=True)
+    mobile.goto((root/"fixture.html").as_uri())
+    for selector in ("#live .il-frame","#reading .il-frame"):
+        frame=mobile.locator(selector)
+        frame.get_by_role("button",name="Show image tools").tap()
+        frame.get_by_role("button",name="Draw on image").tap()
+        expect(mobile.locator(".il-modal canvas")).to_have_attribute("data-tool","ink")
+        if selector.startswith("#live"):
+            mobile.reload()
+    print("Chromium harness: hover and touch editing in both views, saved crop, original preserved, resize, reorder, and copy/cut passed.")

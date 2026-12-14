@@ -25,11 +25,11 @@
   border:1px solid var(--background-modifier-border,#555); box-shadow:0 3px 14px #0004;
 }
 .il-frame .il-tray {
-  left:6px; bottom:calc(100% + 4px); display:flex; flex-wrap:wrap; max-width:min(270px,80vw);
+  left:42px; top:6px; display:flex; flex-wrap:wrap;
+  max-width:min(270px, max(42px, calc(100% - 48px)));
   width:max-content; gap:2px; align-items:center; padding:4px; border-radius:11px; opacity:0;
-  visibility:hidden; transform:translateY(4px); transition:opacity .14s, transform .14s,visibility .14s;
+  visibility:hidden; transform:translateX(-3px); transition:opacity .14s, transform .14s,visibility .14s;
 }
-.il-tray::after { content:""; position:absolute; inset:100% 0 -7px; }
 .il-frame:is(:hover,:focus-within,.il-open) .il-tray { opacity:1; visibility:visible; transform:none; }
 .il-frame .il-menu { width:30px;height:30px; top:6px; left:6px; }
 .il-frame .il-resize {
@@ -67,6 +67,8 @@
 @media (pointer:coarse) {
   .il-frame .il-resize,.il-frame .il-menu { width:36px; height:36px; }
   .il-frame .il-tray .il-btn,.il-editor-tools .il-btn { width:38px; height:38px; }
-  .il-live:not(.il-open) .il-tray { visibility:hidden; opacity:0; }
+  .il-frame .il-tray { left:46px; max-width:min(270px, max(48px, calc(100% - 50px))); }
+  .il-frame:not(.il-open) .il-tray { visibility:hidden; opacity:0; }
+  .il-frame .il-tray .il-divider { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { .il-frame .il-tray {transition:none;} }
