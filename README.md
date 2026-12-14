@@ -17,6 +17,12 @@ Crop, strokes and text are combined into a new PNG when you click **Save edited 
 
 For a complete example, see [how to crop and annotate a screenshot in an Obsidian note](https://tools.tanish.digital/blog/obsidian/image-loom/crop-annotate-resize-images/), including how to keep the original file and resize the embed separately.
 
+## Latest release
+
+[0.1.1](https://github.com/tanishdt/obsidian-image-loom/releases/tag/0.1.1)
+
+The image-editing toolbar now appears on supported standalone images in **Live Preview** and **Reading View**. Select **Crop**, **Draw**, or **Add text box**, then **Save edited copy** to update one embed and keep the original attachment. [Check supported embeds](#supported-notes-and-images) if you only see the resize handle.
+
 ## Installation
 
 ### Recommended: BRAT
