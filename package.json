@@ -1,12 +1,12 @@
 {
   "name": "image-loom",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "license": "MIT",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
-    "test:browser": "node tests/build-fixture.mjs && python3 tests/smoke.py"
+    "test:browser": "node tests/build-fixture.mjs && python3 tests/smoke.py && python3 tests/regression.py"
   },
   "devDependencies": {
     "@codemirror/state": "6.5.2",

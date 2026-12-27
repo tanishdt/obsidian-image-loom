@@ -1,0 +1,47 @@
+name: Publish Image Loom 0.1.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-0.1.2.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: image-loom-release-0.1.2
+
+jobs:
+  release:
+    if: github.repository == 'tanishdt/obsidian-image-loom' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build and test
+        run: |
+          node -e 'const m = require("./manifest.json"); if (m.id !== "image-loom" || m.version !== "0.1.2") process.exit(1)'
+          npm ci
+          npm test
+          npm run build
+          test -s main.js
+      - name: Browser regression tests
+        run: |
+          python3 -m venv /tmp/image-loom-qa
+          source /tmp/image-loom-qa/bin/activate
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          npm run test:browser
+      - name: Publish the update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view 0.1.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Version 0.1.2 already has a release; no changes made."
+            exit 0
+          fi
+          gh release create 0.1.2 main.js manifest.json styles.css \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Image Loom 0.1.2" --latest \
+            --notes "Stability update: fixes repeated resize and Reading-view reference updates, stale text annotation saves, explicit toolbar closing, compact-image tool access, and gesture cleanup. Improves large-image preview drawing and undo memory use. All edits still retain the original attachment. Install with BRAT or download all three assets."

@@ -30,7 +30,8 @@
   width:max-content; gap:2px; align-items:center; padding:4px; border-radius:11px; opacity:0;
   visibility:hidden; transform:translateX(-3px); transition:opacity .14s, transform .14s,visibility .14s;
 }
-.il-frame:is(:hover,:focus-within,.il-open) .il-tray { opacity:1; visibility:visible; transform:none; }
+.il-frame:not(.il-closed):is(:hover,:focus-within,.il-open) .il-tray { opacity:1; visibility:visible; transform:none; }
+.il-frame.il-closed .il-tray { opacity:0; visibility:hidden; transform:translateX(-3px); }
 .il-frame .il-menu { width:30px;height:30px; top:6px; left:6px; }
 .il-frame .il-resize {
   width:27px;height:27px;right:4px;bottom:4px;cursor:nwse-resize;opacity:.82;touch-action:none;
@@ -72,3 +73,15 @@
   .il-frame .il-tray .il-divider { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { .il-frame .il-tray {transition:none;} }
+
+.il-modal .il-stage { box-sizing:border-box; }
+.il-modal .modal-content { min-width:0; }
+.il-modal .il-text-panel textarea { min-width:0; }
+
+/* Compact or short images cannot contain a multi-row toolbar. The explicit menu
+   opens it in a viewport-clamped body overlay, outside clipped embed containers. */
+.il-frame.il-compact > .il-tray { opacity:0;visibility:hidden; }
+.il-frame.il-floating { position:fixed; z-index:1000; display:block; max-width:calc(100vw - 12px); width:max-content; }
+.il-frame.il-floating > .il-tray { position:static; opacity:1;visibility:visible;transform:none; max-width:calc(100vw - 16px); width:max-content; }
+
+.il-frame.il-compact:not(.il-floating) { min-inline-size:min(76px,100%); min-block-size:42px; }

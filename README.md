@@ -2,7 +2,7 @@
 
 **Crop, mark up, and rearrange images without leaving your Obsidian note.**
 
-Image Loom adds a toolbar to local note images on their own line. In **Live Preview** or **Reading View**, hover over the image or tap the **⋯** in its top-left corner to crop, draw, add text, or copy. The resize handle stays in the bottom-right. Cut and move are only available in Live Preview.
+Image Loom adds a toolbar to local note images on their own line. In **Live Preview** or **Reading View**, hover over the image or tap the **⋯** in its top-left corner to crop, draw, add text, or copy. The resize handle stays in the bottom-right. Cut and move are only available in Live Preview. For very small images, click or tap the **⋯** to open a compact floating toolbar outside the image, so none of the controls are clipped.
 
 | What you want to do | How |
 | --- | --- |
@@ -19,9 +19,9 @@ For a complete example, see [how to crop and annotate a screenshot in an Obsidia
 
 ## Latest release
 
-[0.1.1](https://github.com/tanishdt/obsidian-image-loom/releases/tag/0.1.1)
+[0.1.2](https://github.com/tanishdt/obsidian-image-loom/releases/tag/0.1.2)
 
-The image-editing toolbar now appears on supported standalone images in **Live Preview** and **Reading View**. Select **Crop**, **Draw**, or **Add text box**, then **Save edited copy** to update one embed and keep the original attachment. [Check supported embeds](#supported-notes-and-images) if you only see the resize handle.
+This stability update fixes repeated resizing in Reading View and Live Preview, keeps duplicate embeds independent, preserves changes to text annotations even when switching tools or clicking Save, and makes the toolbar close reliably. It also adds a compact floating menu, improves drawing responsiveness and undo memory use on large images, and cleans up canceled gestures. Edited copies still preserve the original attachment and normal Markdown syntax. [Check supported embeds](#supported-notes-and-images) if you only see the resize handle.
 
 ## Installation
 
@@ -46,7 +46,7 @@ Download **main.js**, **manifest.json**, and **styles.css** from the [latest Git
 
 ## Development
 
-Requires Node.js 20+. Run `npm ci`, `npm test`, and `npm run build`. The build produces `main.js`; distribute it with the root `manifest.json` and `styles.css`. See [TESTING.md](TESTING.md) for the in-app smoke checklist.
+Requires Node.js 20+. Run `npm ci`, `npm test`, and `npm run build`. With Playwright and Chromium available, run `npm run test:browser` for the interaction and regression tests. The build produces `main.js`; distribute it with the root `manifest.json` and `styles.css`. See [TESTING.md](TESTING.md) for the in-app smoke checklist.
 
 Issues and pull requests are welcome. Please include your Obsidian version, platform, view mode, and a minimal Markdown example without private attachments.
 
